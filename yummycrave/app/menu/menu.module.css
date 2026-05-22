@@ -1,0 +1,256 @@
+.main {
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(255, 140, 26, 0.05) 100%);
+  padding-bottom: 0; /* Removed to eliminate space below the burger */
+}
+
+.header {
+  text-align: center;
+  margin-top: 140px; /* Restored space below the nav bar */
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.header h1 span {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.header p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.planetSystem {
+  position: relative;
+  width: 100%;
+  height: 480px; /* Reduced from 650px to pull the orbit lines UP towards the header */
+  display: flex;
+  justify-content: center;
+  overflow: hidden; /* Clips the bottom half of the circle so it forms an arch */
+  margin-top: auto; /* Pushes the entire system to the very bottom of the screen! */
+}
+
+/* Pause rotation on hover */
+.planetSystem:hover .orbitLine2 {
+  animation-play-state: paused;
+}
+
+/* Orbit Lines */
+.orbitLine1, .orbitLine2, .orbitLine3 {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%); /* Centers the circles exactly at the bottom edge */
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbitLine1 {
+  width: 700px;
+  height: 700px;
+  border: 1px dashed rgba(255, 122, 0, 0.2);
+}
+
+.orbitLine2 {
+  width: 900px;
+  height: 900px;
+  border: 1px solid rgba(255, 122, 0, 0.1);
+  animation: spin 60s linear infinite; /* Continuous rotation */
+}
+
+.orbitLine3 {
+  width: 1100px;
+  height: 1100px;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Category Text Labels */
+.planetWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Transform rotate set inline */
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.planetText {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.7;
+}
+
+.planetText:hover {
+  opacity: 1;
+  color: var(--text);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.planetText.active {
+  color: var(--primary);
+  font-weight: 800;
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(255, 122, 0, 0.2);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.activeDot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--primary);
+  display: inline-block;
+}
+
+/* ===== Bottom Dome Image (The "Sun") ===== */
+.bottomDome {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  mix-blend-mode: multiply; /* Moved here to bypass stacking context issues */
+}
+
+.domeImage {
+  width: 115%;
+  height: 115%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 68%);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 68%);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease;
+}
+
+/* Floating Explore Button placed over the dome */
+.domeExploreBtn {
+  position: absolute;
+  bottom: 40px; /* Positioned relative to planetSystem so it isn't clipped */
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: var(--white) !important;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 10px 25px rgba(255, 122, 0, 0.4);
+  z-index: 20;
+}
+
+.domeExploreBtn:hover {
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 15px 30px rgba(255, 122, 0, 0.5);
+  background: var(--text);
+}
+
+/* Navigation Arrows */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  font-size: 1.2rem;
+  color: var(--text);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.navArrow:hover {
+  background: var(--white);
+  color: var(--primary);
+  box-shadow: 0 8px 25px rgba(255, 122, 0, 0.2);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.navLeft {
+  left: 5%;
+}
+
+.navRight {
+  right: 5%;
+}
+
+@keyframes spin {
+  100% { transform: translate(-50%, 50%) rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .planetSystem { height: 550px; }
+  .orbitLine1 { width: 600px; height: 600px; }
+  .orbitLine2 { width: 800px; height: 800px; }
+  .bottomDome { width: 500px; height: 500px; }
+}
+
+@media (max-width: 768px) {
+  .header { margin-top: 40px; }
+  .header h1 { font-size: 2.8rem; }
+  .planetSystem { height: 450px; }
+  .orbitLine1 { width: 400px; height: 400px; }
+  .orbitLine2 { width: 550px; height: 550px; }
+  .bottomDome { width: 350px; height: 350px; }
+  .planetText { font-size: 0.75rem; letter-spacing: 1px; }
+  .navArrow { width: 40px; height: 40px; }
+  .domeExploreBtn { bottom: 80px; padding: 10px 24px; font-size: 0.85rem; }
+}
